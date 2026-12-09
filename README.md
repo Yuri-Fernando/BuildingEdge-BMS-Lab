@@ -561,6 +561,8 @@ Projeto independente de portfólio e pesquisa aplicada em software de automaçã
 
 As métricas descrevem execuções identificadas de laboratório. O alarme de CO₂ é uma regra informativa sem atuação automática. Notas pessoais e material de planejamento não integram a publicação.
 
+Desenvolvido com assistência de IA, revisão de código, testes e evidências documentados. Projeto independente de portfólio.
+
 ---
 
 ## 🔗 Projetos Relacionados
@@ -577,11 +579,10 @@ As métricas descrevem execuções identificadas de laboratório. O alarme de CO
 
 **Yuri Fernando Dubbern**
 
-Engenharia Elétrica · Ciência da Computação · Inteligência Artificial · Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
-
-Desenvolvido com assistência de IA, revisão de código, testes e evidências documentados. Projeto independente de portfólio.
 
 ---
 
