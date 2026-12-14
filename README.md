@@ -15,7 +15,7 @@
 **Laboratório de engenharia de software para sistemas de gestão predial:** aquisição Modbus real, validação de dados, alarme com histerese, recuperação de falhas, transporte binário entre linguagens e supervisão com validade explícita das medições.
 
 <p align="center">
-  <a href="docs/images/overview.png"><img src="docs/images/overview.png" width="1100" alt="BuildingEdge: visão geral real da aplicação, gráfico de CO₂ e telemetria de dispositivo"></a>
+  <a href="docs/images/overview.png"><img src="docs/images/overview.png" width="100%" alt="BuildingEdge: visão geral real da aplicação, gráfico de CO₂ e telemetria de dispositivo"></a>
   <br><sub>IHM servida pelo coletor Rust. Dados sintéticos produzidos pelo simulador, coletados pelo gateway C++ por Modbus TCP e recebidos pelo coletor via BMS1.</sub>
 </p>
 
@@ -301,25 +301,25 @@ Capturas da aplicação executada com dados sintéticos percorrendo os três pro
 ### Telas e estados operacionais
 
 <p align="center">
-  <a href="docs/images/devices.png"><img src="docs/images/devices.png" width="48%" alt="Inventário real dos dispositivos"></a>
-  <a href="docs/images/diagnostics.png"><img src="docs/images/diagnostics.png" width="48%" alt="Diagnósticos com contadores do coletor"></a>
+  <a href="docs/images/devices.png"><img src="docs/images/devices.png" width="49%" alt="Inventário real dos dispositivos"></a>
+  <a href="docs/images/diagnostics.png"><img src="docs/images/diagnostics.png" width="49%" alt="Diagnósticos com contadores do coletor"></a>
   <br><sub>Inventário e diagnósticos.</sub>
 </p>
 <p align="center">
-  <a href="docs/images/protocol.png"><img src="docs/images/protocol.png" width="48%" alt="Tela de contrato Modbus e BMS1"></a>
-  <a href="docs/images/stale.png"><img src="docs/images/stale.png" width="48%" alt="Dados desatualizados após interrupção do gateway"></a>
+  <a href="docs/images/protocol.png"><img src="docs/images/protocol.png" width="49%" alt="Tela de contrato Modbus e BMS1"></a>
+  <a href="docs/images/stale.png"><img src="docs/images/stale.png" width="49%" alt="Dados desatualizados após interrupção do gateway"></a>
   <br><sub>Contrato e tratamento de perda da aquisição.</sub>
 </p>
 <p align="center">
-  <a href="docs/images/offline.png"><img src="docs/images/offline.png" width="48%" alt="Estado da IHM quando a API está indisponível"></a>
-  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="25%" alt="Visão geral em viewport móvel"></a>
+  <a href="docs/images/offline.png"><img src="docs/images/offline.png" width="49%" alt="Estado da IHM quando a API está indisponível"></a>
+  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="49%" alt="Visão geral em viewport móvel"></a>
   <br><sub>Falha de API e apresentação responsiva.</sub>
 </p>
 
 ### Observabilidade
 
-<p align="center"><a href="docs/images/grafana.png"><img src="docs/images/grafana.png" width="75%" alt="Grafana com ingestão, retenção e idade da amostra"></a></p>
-<p align="center"><a href="docs/images/prometheus.png"><img src="docs/images/prometheus.png" width="75%" alt="Prometheus com alvo bms-collector em UP"></a></p>
+<p align="center"><a href="docs/images/grafana.png"><img src="docs/images/grafana.png" width="49%" alt="Grafana com ingestão, retenção e idade da amostra"></a></p>
+<p align="center"><a href="docs/images/prometheus.png"><img src="docs/images/prometheus.png" width="49%" alt="Prometheus com alvo bms-collector em UP"></a></p>
 
 ### Arquivos de evidência
 
