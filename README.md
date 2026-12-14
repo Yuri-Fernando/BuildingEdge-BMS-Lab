@@ -350,13 +350,19 @@ Evoluir de uma bancada de aquisição validada para uma plataforma experimental 
 
 A sequência técnica prioriza sessão e identidade do emissor, entrega com ACK e persistência, isolamento de links lentos e medição sob carga. A integração com hardware e novos protocolos deve vir acompanhada de fixtures, limites publicados e testes de conformidade adequados.
 
-```text
-aquisição e supervisão validadas
-  → sessão BMS2 e recuperação de reinício
-  → ACK, spool e deduplicação
-  → vários dispositivos com isolamento de falhas
-  → identidade, TLS e retenção durável
-  → adapters e validação em hardware identificado
+```mermaid
+flowchart TB
+    n0["Aquisição e supervisão validadas"]
+    n1["Sessão BMS2 e<br/>recuperação de reinício"]
+    n2["ACK, spool e deduplicação"]
+    n3["Vários dispositivos com<br/>isolamento de falhas"]
+    n4["Identidade, TLS e<br/>retenção durável"]
+    n5["Adapters e validação em<br/>hardware identificado"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
 ```
 
 Essa é a direção de desenvolvimento. Os itens seguintes permanecem planejados, com critérios de aceitação no roadmap.
