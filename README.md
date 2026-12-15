@@ -152,13 +152,10 @@ O cliente é específico para esse contrato; isso não equivale à compatibilida
 
 ### Frame BMS1
 
-```text
-0         4     6             14            22    24    26    28 29   31
-┌─────────┬─────┬──────────────┬──────────────┬─────┬─────┬─────┬──┬────┐
-│ "BMS1"  │ ID  │ sequência    │ Unix ms      │temp │ CO₂ │ RH  │fl│ W  │
-│ 4 bytes │ 2 B │ 8 bytes      │ 8 bytes      │ 2 B │ 2 B │ 2 B │1B│ 2B │
-└─────────┴─────┴──────────────┴──────────────┴─────┴─────┴─────┴──┴────┘
-```
+| Offset (bytes) | 0–3 | 4–5 | 6–13 | 14–21 | 22–23 | 24–25 | 26–27 | 28 | 29–30 |
+|---|---|---|---|---|---|---|---|---|---|
+| Campo | `"BMS1"` | ID | sequência | Unix ms | temp | CO₂ | RH | flags | W |
+| Tamanho | 4 B | 2 B | 8 B | 8 B | 2 B | 2 B | 2 B | 1 B | 2 B |
 
 Todos os inteiros são big-endian. Flags: bit 0 ocupação, bit 1 HVAC e bit 2 alarme. Bits reservados, ID zero, sequência zero e valores impossíveis são rejeitados.
 
