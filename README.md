@@ -308,8 +308,8 @@ Capturas da aplicação executada com dados sintéticos percorrendo os três pro
   <br><sub>Contrato e tratamento de perda da aquisição.</sub>
 </p>
 <p align="center">
-  <a href="docs/images/offline.png"><img src="docs/images/offline.png" width="49%" alt="Estado da IHM quando a API está indisponível"></a>
-  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="49%" alt="Visão geral em viewport móvel"></a>
+  <a href="docs/images/offline.png"><img src="docs/images/offline.png" width="62%" alt="Estado da IHM quando a API está indisponível"></a>
+  <a href="docs/images/mobile.png"><img src="docs/images/mobile-tela.png" width="22%" alt="Visão geral em viewport móvel"></a>
   <br><sub>Falha de API e apresentação responsiva.</sub>
 </p>
 
@@ -348,18 +348,8 @@ Evoluir de uma bancada de aquisição validada para uma plataforma experimental 
 A sequência técnica prioriza sessão e identidade do emissor, entrega com ACK e persistência, isolamento de links lentos e medição sob carga. A integração com hardware e novos protocolos deve vir acompanhada de fixtures, limites publicados e testes de conformidade adequados.
 
 ```mermaid
-flowchart TB
-    n0["Aquisição e supervisão validadas"]
-    n1["Sessão BMS2 e<br/>recuperação de reinício"]
-    n2["ACK, spool e deduplicação"]
-    n3["Vários dispositivos com<br/>isolamento de falhas"]
-    n4["Identidade, TLS e<br/>retenção durável"]
-    n5["Adapters e validação em<br/>hardware identificado"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
+flowchart LR
+    n0["Aquisição e supervisão validadas"] --> n1["Sessão BMS2 e<br/>recuperação de reinício"] --> n2["ACK, spool e deduplicação"] --> n3["Vários dispositivos com<br/>isolamento de falhas"] --> n4["Identidade, TLS e<br/>retenção durável"] --> n5["Adapters e validação em<br/>hardware identificado"]
 ```
 
 Essa é a direção de desenvolvimento. Os itens seguintes permanecem planejados, com critérios de aceitação no roadmap.
@@ -496,27 +486,24 @@ O Docker Desktop pode não montar configurações diretamente de uma unidade vir
 ```text
 BuildingEdge-BMS-Lab/
 ├── cpp/
-│   ├── include/bms/                 # modelos, ring e interfaces de rede
-│   ├── src/                         # core, sockets e gateway
-│   └── tests/                       # contratos do núcleo
-├── rust/
-│   └── src/
-│       ├── lib.rs                   # BMS1, store e permits
-│       └── bin/                     # simulator e collector
-├── web/                             # IHM embutida no coletor
-├── scripts/                         # integração, falhas e contratos HTTP/TCP
-├── docker/                          # imagens de runtime e validação
-├── observability/                   # Prometheus e provisionamento Grafana
+│   ├── include/bms/        # modelos, ring e interfaces de rede
+│   ├── src/                # core, sockets e gateway
+│   └── tests/              # contratos do núcleo
+├── rust/src/               # lib.rs (BMS1, store, permits) · bin/ (simulator e collector)
+├── web/                    # IHM embutida no coletor
+├── scripts/                # integração, falhas e contratos HTTP/TCP
+├── benchmarks/             # medição de ingestão
+├── docker/                 # imagens de runtime e validação
+├── observability/          # Prometheus e provisionamento Grafana
 ├── docs/
-│   ├── images/                      # capturas reais da aplicação
-│   ├── evidence/                    # logs, snapshots e hashes
-│   └── *.md                         # engenharia, operação e estudo
-├── .github/workflows/ci.yml
-├── CMakeLists.txt
-├── docker-compose*.yml
-├── CHANGELOG.md
-└── README.md
+│   ├── images/             # capturas reais da aplicação
+│   ├── evidence/           # logs, snapshots e hashes
+│   └── *.md                # engenharia, operação e estudo
+├── .github/workflows/      # ci.yml
+└── CMakeLists.txt · docker-compose*.yml · CHANGELOG.md · ROADMAP.md · CONTRIBUTING.md · LICENSE
 ```
+
+Não versionado (ver [`.gitignore`](.gitignore)): saídas de build (`build/`, `rust/target/`), resultados de benchmark, `output/`, `.env`, pacotes `*.zip` e notas privadas de trabalho.
 
 ---
 
