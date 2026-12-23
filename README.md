@@ -94,13 +94,18 @@ A revisão da v0.2 adicionou uma camada operacional: IHM, histórico consultáve
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart LR
-    SIM["Rust · modbus-sim\nSensores sintéticos"] -->|"Modbus TCP · FC03\n:15020 / fieldnet"| EDGE["C++17 · bms-edge\nValidação · histerese · backoff"]
-    EDGE -->|"BMS1 · 31 bytes\n:17001 / appnet"| COL["Rust · bms-collector\nBuffers · sequência · validade"]
-    EDGE --> LOG["JSONL + relatório de polling"]
-    COL -->|"HTTP :18080"| UI["IHM web\n4 telas + CSV"]
-    COL --> PROM["Prometheus :19090"]
-    PROM --> GRAF["Grafana :13000"]
+flowchart TB
+    subgraph R1["Campo e borda"]
+        direction LR
+        SIM["Rust · modbus-sim<br/>Sensores sintéticos"] -->|"Modbus TCP · FC03<br/>:15020 / fieldnet"| EDGE["C++17 · bms-edge<br/>Validação · histerese · backoff"]
+        EDGE --> LOG["JSONL + relatório de polling"]
+    end
+    subgraph R2["Coleta e supervisão"]
+        direction LR
+        COL["Rust · bms-collector<br/>Buffers · sequência · validade"] -->|"HTTP :18080"| UI["IHM web<br/>4 telas + CSV"]
+        COL --> PROM["Prometheus :19090"] --> GRAF["Grafana :13000"]
+    end
+    R1 -->|"BMS1 · 31 bytes · :17001 / appnet"| R2
 ```
 
 ### Responsabilidades
